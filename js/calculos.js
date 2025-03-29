@@ -1,48 +1,37 @@
-/// Sumatorio
-
 function sumatorioSigma() {
- 
-    const num1 = document.getElementById("number1").value
+    const num1 = parseInt(document.getElementById("number1").value);
 
-    if (!num1) {
-        alert("Debe ingresar un valor.");
-        return false
+    if (isNaN(num1)) {
+        alert("Debe ingresar un valor numérico.");
+        return;
     }
 
     let sum = 0;
 
-    for (n = 0; n <= 4; n++) {
+    for (let n = 0; n <= num1; n++) {
         sum += 3 * n;
-        console.log(sum)
     }
 
-    
-    $('#res1').html
+    $('#res1').html(`<h2>Sumatorio: ${sum}</h2>`);
 }
 
-/// Productorio
-
 function productorioPi() {
+    const num2 = parseInt(document.getElementById("number2").value);
 
-    const num2 = document.getElementById("number2").value
-
-    if (!num2) {
-        alert("Debe ingresar un valor.");
-        return false
+    if (isNaN(num2)) {
+        alert("Debe ingresar un valor numérico.");
+        return;
     }
 
     let prod = 1;
 
-    for (n = 1; n <= 4; n++) {
+    for (let n = 1; n <= num2; n++) {
         prod *= 2 * n;
-        console.log(prod)
     }
 
-    
-    $('#res2').html
+    $('#res2').html(`<h2>Productorio: ${prod}</h2>`);
 }
 
-/// Sucesion de Fibonacci
 
 function sucesionDeFibonacci() {
 
@@ -67,8 +56,6 @@ function sucesionDeFibonacci() {
         $('#res3').html(`<h2 style='color: #064A86;'>La posición ${num3} se trata del número ${fib(num3)} de la sucesión.</h2>`)
     }
 };
-
-// Algoritmo para la funcionalidad del input type number en dispositivos móviles
 
 if (/iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream) {
     var inputs = document.querySelectorAll('input[type="number"]');
