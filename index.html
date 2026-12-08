@@ -1,118 +1,159 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <meta charset="utf-8">
-    <title>Aritmética con Javascript</title>
-    <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aritmética con JavaScript · Sumatorio, productorio y Fibonacci</title>
+<meta name="description" content="Sumatorio, productorio y sucesión de Fibonacci explicados y calculados en vivo con JavaScript.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<link rel="stylesheet" href="css/styles.css">
 </head>
-
 <body>
-    <header style="padding-top: 1%;">
-        <h1 class="title">
-            <img src="img/Aritmetica.png" id="logos">
-            <strong>Aritmética con JavaScript</strong>
-            <img src="img/javascript.png" id="logos">
-        </h1>
-    </header>
-    <section>
-        <br>
-        <h2>SUMATORIO</h2>
-        <br>
-        <br>
-        <img src="./img/Sigma.png" id="letter">
-        <br>
-        <br>
-        <h2>El Sumatorio, también conocido como notación sigma, es un operador matemático
-            que permite representar sumas de muchos sumandos, n o incluso infinitos sumandos. Se expresa con la
-            letra griega sigma Σ, y se define como: Esto se lee: «sumatorio sobre i, desde m hasta n, de x
-            sub-i».</h2>
-        <br>
-        <br>
-        <input type="number" min='0' style="width: 5em" id="number1">
-        <input type="submit" id="boton1" onclick="sumatorioSigma()">
-        <br>
-        <div id="res1">
-            <h2></h2>
-        </div>
-        <br>
-        <br>
-        <h2>PRODUCTORIO</h2>
-        <br>
-        <img src="./img/Pi.png" id="letter">
-        <br>
-        <h2>El Productorio, también conocido como multiplicatorio o producto Pi,
-            es una notación matemática que representa una multiplicación de una cantidad arbitraria (finita
-            o infinita) y se expresa con la letra griega pi mayúscula Π.</h2>
-        <br>
-        <br>
-        <input type="number" min='0' style="width: 5em" id="number2">
-        <input type="submit" id="boton2" onclick="productorioPi()">
-        <br>
-        <div id="res2">
-            <h2></h2>
-        </div>
-        <br>
-        <br>
-        <h2>Tal como se ve, solo se trata de ciclos/bucles for loops una vez traducidos a
-            cualquier lenguaje de programación.</h2>
-        <br>
-        <img src="./img/Algoritmos.png">
-        <br>
-        <br>
-        <h2>SUCESIÓN DE FIBONACCI</h2>
-        <br>
-        <h2>En matemáticas, la sucesión o serie de Fibonacci es la siguiente sucesión infinita de números naturales:
-        </h2>
-        <br>
-        <img src="./img/Sucesion.jpg">
-        <br>
-        <br>
-        <h2>La sucesión comienza con los números 0 y 1; a partir de estos, “cada término es la suma de los dos
-            anteriores”, es la relación de recurrencia que la define.</h2>
-        <br>
-        <img src="./img/AlgoritmoDeFibonacci.jpg">
-        <br>
-        <br>
-        <h2>A los elementos de esta sucesión se les llama hijos de Fibonacci. Esta sucesión fue descrita en Europa
-            por Leonardo de Pisa, matemático italiano del siglo XIII también conocido como Fibonacci. Tiene
-            numerosas aplicaciones en ciencias de la computación, matemática y teoría de juegos. También aparece en
-            configuraciones biológicas, como por ejemplo en las ramas de los árboles, en la disposición de los
-            pétalos u hojas en las flores y tallos respectivamente, en las flores de alcachofas y girasoles, en las
-            inflorescencias del brécol romanesco, en la configuración de las piñas de las coníferas, en la
-            reproducción de los conejos y en cómo el ADN codifica el crecimiento de formas orgánicas complejas. De
-            igual manera, se encuentra en la estructura espiral del caparazón de algunos moluscos, la espiral de una
-            galaxia en el universo, por nombrar solo algunos entre cientos de ejemplos..</h2>
-        <br>
-        <div style="display: flex; flex-direction:row">
-            <img src="./img/Fibonacci.jpg" style="width: 35%">
-            <img src='./img/Espiral.jpg' style="width: 60%">
-        </div>
-        <br>
-        <br>
-        <h2>Ingrese una posición y le dirá a cuál número de la sucesión de Fibonacci corresponde.</h2>
-        <br>
-        <input type="number" min='0' style="width: 5em" id="number3">
-        <input type="submit" id="boton3" onclick="sucesionDeFibonacci()">
-        <br>
-        <br>
-        <div id="res3">
-            <h2></h2>
-        </div>
-        <br>
-        <br>
-    </section>
-    <br>
-    <script src="https://code.jquery.com/jquery-3.6.0.js"></script>
-    <script src="./js/calculos.js"></script>
-    <script>
 
-        $("h1").fadeOut("slow", function () {
-            $("h1").fadeIn(2500);
-        });
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="js">JS</span>Aritmética</a>
+    <button class="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <ul id="menu">
+      <li><a href="#sumatorio">Sumatorio</a></li>
+      <li><a href="#productorio">Productorio</a></li>
+      <li><a href="#fibonacci">Fibonacci</a></li>
+      <li><a class="sister" href="https://wallerbotics.github.io/algoritmosmatematicosconjs/">Algoritmos →</a></li>
+    </ul>
+  </div>
+</nav>
 
-    </script>
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="tag"><b>{ }</b> Proyecto 2021 · renovado</span>
+    <h1>Aritmética con <em>JavaScript</em></h1>
+    <p>Tres ideas de la matemática que, traducidas a código, son solo bucles. Cada sección explica la notación y tiene una calculadora que responde mientras escribís.</p>
+    <div class="toc">
+      <a href="#sumatorio"><span>Σ</span>Sumatorio</a>
+      <a href="#productorio"><span>Π</span>Productorio</a>
+      <a href="#fibonacci"><span>φ</span>Fibonacci</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="topic" id="sumatorio">
+    <div class="wrap">
+      <div class="card">
+        <div>
+          <span class="num">01 · SUMATORIO</span>
+          <h2>La notación sigma</h2>
+          <p class="lead">El sumatorio representa la suma de muchos términos, incluso infinitos, con la letra griega sigma <b>Σ</b>. Se lee «sumatorio de <i>n</i> = 0 hasta <i>N</i> de 3<i>n</i>».</p>
+          <div class="formula" data-tex="\sum_{n=0}^{N} 3n \;=\; 0 + 3 + 6 + \dots + 3N \;=\; \frac{3N(N+1)}{2}">Σ 3n, n = 0…N</div>
+          <p>En código es un bucle <code>for</code> que acumula. La fórmula cerrada de la derecha da el mismo resultado sin recorrer los términos, y la calculadora usa las dos para comprobarse.</p>
+<pre><code><span class="k">let</span> suma = <span class="n">0</span>;
+<span class="k">for</span> (<span class="k">let</span> n = <span class="n">0</span>; n &lt;= N; n++) {
+  suma += <span class="n">3</span> * n;
+}</code></pre>
+        </div>
+        <div class="lab" aria-live="polite">
+          <h3>Calculadora</h3>
+          <div class="field">
+            <label for="sumN">Límite superior <i>N</i></label>
+            <input id="sumN" type="number" inputmode="numeric" min="0" max="1000000" value="4">
+            <span class="hint">Entre 0 y 1.000.000</span>
+          </div>
+          <div class="out">
+            <div class="label">Resultado</div>
+            <div class="big" id="sumOut">30</div>
+            <div class="sub" id="sumCheck"></div>
+          </div>
+          <div class="chips" id="sumTerms"></div>
+          <div class="err" id="sumErr"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="topic" id="productorio">
+    <div class="wrap">
+      <div class="card">
+        <div>
+          <span class="num">02 · PRODUCTORIO</span>
+          <h2>El producto pi</h2>
+          <p class="lead">El productorio, o multiplicatorio, representa una multiplicación de una cantidad arbitraria de factores. Se escribe con la pi mayúscula <b>Π</b>.</p>
+          <div class="formula" data-tex="\prod_{n=1}^{N} 2n \;=\; 2 \cdot 4 \cdot 6 \cdots 2N \;=\; 2^{N}\,N!">Π 2n, n = 1…N</div>
+          <p>Crece muy rápido: con <i>N</i> = 25 ya tiene 33 cifras. Un <code>Number</code> de JavaScript pierde precisión después de 2<sup>53</sup> y se vuelve <code>Infinity</code> cerca de <i>N</i> = 150, así que acá se calcula con <code>BigInt</code>, que no tiene límite de cifras.</p>
+<pre><code><span class="k">let</span> producto = <span class="n">1n</span>;
+<span class="k">for</span> (<span class="k">let</span> n = <span class="n">1n</span>; n &lt;= N; n++) {
+  producto *= <span class="n">2n</span> * n;
+}</code></pre>
+        </div>
+        <div class="lab" aria-live="polite">
+          <h3>Calculadora</h3>
+          <div class="field">
+            <label for="prodN">Límite superior <i>N</i></label>
+            <input id="prodN" type="number" inputmode="numeric" min="0" max="2000" value="4">
+            <span class="hint">Entre 0 y 2.000</span>
+          </div>
+          <div class="out">
+            <div class="label">Resultado</div>
+            <div class="big" id="prodOut">384</div>
+            <div class="sub" id="prodInfo"></div>
+          </div>
+          <div class="chips" id="prodTerms"></div>
+          <div class="err" id="prodErr"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="topic" id="fibonacci">
+    <div class="wrap">
+      <div class="card">
+        <div>
+          <span class="num">03 · SUCESIÓN DE FIBONACCI</span>
+          <h2>Cada término es la suma de los dos anteriores</h2>
+          <div class="portrait"><img src="img/Fibonacci.jpg" alt="Grabado de Leonardo de Pisa, Fibonacci" width="160" height="160" loading="lazy"><span><b>Leonardo de Pisa</b><small>Matemático italiano del siglo XIII</small></span></div>
+          <p class="lead">La sucesión empieza con 0 y 1, y a partir de ahí cada número es la suma de los dos anteriores.</p>
+          <div class="formula" data-tex="F_0 = 0,\quad F_1 = 1,\quad F_n = F_{n-1} + F_{n-2}">F(n) = F(n−1) + F(n−2)</div>
+          <p>Aparece en las ramas de los árboles, los pétalos de las flores, las piñas, los girasoles, el romanesco, el caparazón de algunos moluscos y la espiral de las galaxias. El cociente entre dos términos seguidos se acerca al número áureo <b>φ ≈ 1,618</b>.</p>
+          <p>La versión recursiva de 2021 recalculaba los mismos valores una y otra vez: con <i>n</i> = 40 hacía cientos de millones de llamadas y el navegador se trababa. Esta versión recorre la sucesión una sola vez.</p>
+<pre><code><span class="k">function</span> <span class="f">fib</span>(n) {
+  <span class="k">let</span> [a, b] = [<span class="n">0n</span>, <span class="n">1n</span>];
+  <span class="k">for</span> (<span class="k">let</span> i = <span class="n">0</span>; i &lt; n; i++) [a, b] = [b, a + b];
+  <span class="k">return</span> a;
+}</code></pre>
+        </div>
+        <div class="lab" aria-live="polite">
+          <h3>Calculadora</h3>
+          <div class="field">
+            <label for="fibN">Posición <i>n</i></label>
+            <input id="fibN" type="range" min="0" max="60" value="10" aria-describedby="fibHint">
+            <div class="row"><input id="fibNum" type="number" inputmode="numeric" min="0" max="5000" value="10" aria-label="Posición exacta"></div>
+            <span class="hint" id="fibHint">La barra llega a 60; en el número podés escribir hasta 5.000.</span>
+          </div>
+          <div class="out">
+            <div class="label">F(<span id="fibPos">10</span>)</div>
+            <div class="big" id="fibOut">55</div>
+            <div class="sub" id="fibRatio"></div>
+          </div>
+          <div class="chips" id="fibSeq"></div>
+          <svg id="spiral" viewBox="0 0 100 62" role="img" aria-label="Espiral de Fibonacci dibujada con cuadrados" style="width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:14px"></svg>
+          <div class="err" id="fibErr"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Aritmética con JavaScript · 2021, renovado en 2026 · <a href="https://github.com/wallerbotics/aritmeticaconjavascript">código en GitHub</a></span>
+    <a href="https://wallerbotics.github.io/algoritmosmatematicosconjs/">Siguiente proyecto: Algoritmos matemáticos →</a>
+  </div>
+</footer>
+
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="js/calculos.js"></script>
 </body>
-
 </html>
