@@ -54,6 +54,7 @@ nav.open .burger span:nth-child(3){top:21px;transform:rotate(-45deg)}
 
 /* topic */
 .topic{padding:40px 0;scroll-margin-top:60px}
+.card>*{min-width:0}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:40px;display:grid;grid-template-columns:1.05fr 1fr;gap:40px;box-shadow:0 30px 60px -45px rgba(18,24,33,.35)}
 .num{font-family:"JetBrains Mono";color:var(--blue);font-size:.82rem;font-weight:500;letter-spacing:.08em}
 .card h2{font-size:clamp(1.9rem,3.6vw,2.6rem);margin:8px 0 14px}
@@ -101,6 +102,8 @@ input[type=range]{width:100%;accent-color:var(--blue-2)}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--blue-2));border-radius:inherit;transition:width .35s}
 .bar.y i{background:linear-gradient(90deg,var(--yellow-d),var(--yellow))}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid2>*{min-width:0}
+.steps dd,.steps dt{min-width:0}
 
 .note{font-size:.88rem;background:#fffbe0;border:1px solid #f0e39a;border-radius:12px;padding:12px 14px;color:#5a4f00;margin-top:14px}
 
