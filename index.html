@@ -3,14 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.dataset.theme=localStorage.getItem("mathjs-theme")||"dark"</script>
+<meta name="theme-color" content="#0e1218">
 <title>Aritmética con JavaScript · Sumatorio, productorio y Fibonacci</title>
 <meta name="description" content="Sumatorio, productorio y sucesión de Fibonacci explicados y calculados en vivo con JavaScript.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:title" content="Aritmética con JavaScript · Sumatorio, productorio y Fibonacci">
+<meta property="og:description" content="Sumatorio, productorio y sucesión de Fibonacci explicados y calculados en vivo con JavaScript.">
+<meta property="og:url" content="https://wallerbotics.github.io/aritmeticaconjavascript/">
+<meta property="og:image" content="https://wallerbotics.github.io/aritmeticaconjavascript/img/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
-<link rel="stylesheet" href="css/styles.css?v=2026-12-08">
+<link rel="stylesheet" href="css/styles.css?v=2026-12-09">
 </head>
 <body>
 
@@ -24,6 +34,7 @@
       <li><a href="#fibonacci">Fibonacci</a></li>
       <li><a class="sister" href="https://wallerbotics.github.io/algoritmosmatematicosconjs/">Algoritmos →</a></li>
     </ul>
+    <button class="theme" id="theme" type="button" aria-label="Cambiar a modo claro"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg></button>
   </div>
 </nav>
 
@@ -155,5 +166,21 @@
 
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
 <script defer src="js/calculos.js?v=2026-12-08"></script>
+<script>
+(function () {
+  var b = document.getElementById('theme'), root = document.documentElement, meta = document.querySelector('meta[name=theme-color]');
+  function paint() {
+    var dark = root.dataset.theme === 'dark';
+    b.setAttribute('aria-label', dark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
+    meta.setAttribute('content', dark ? '#0e1218' : '#f6f5f0');
+  }
+  b.addEventListener('click', function () {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    localStorage.setItem('mathjs-theme', root.dataset.theme);
+    paint();
+  });
+  paint();
+})();
+</script>
 </body>
 </html>
