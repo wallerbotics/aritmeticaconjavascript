@@ -1,51 +1,55 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>document.documentElement.dataset.theme=localStorage.getItem("mathjs-theme")||"dark"</script>
 <meta name="theme-color" content="#0e1218">
-<title>Aritmética con JavaScript · Sumatorio, productorio y Fibonacci</title>
-<meta name="description" content="Sumatorio, productorio y sucesión de Fibonacci explicados y calculados en vivo con JavaScript.">
+<title>Arithmetic with JavaScript · Sums, products and Fibonacci</title>
+<meta name="description" content="Sigma sums, pi products and the Fibonacci sequence, explained and calculated live with JavaScript.">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="es_AR">
-<meta property="og:title" content="Aritmética con JavaScript · Sumatorio, productorio y Fibonacci">
-<meta property="og:description" content="Sumatorio, productorio y sucesión de Fibonacci explicados y calculados en vivo con JavaScript.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_AR">
+<meta property="og:title" content="Arithmetic with JavaScript · Sums, products and Fibonacci">
+<meta property="og:description" content="Sigma sums, pi products and the Fibonacci sequence, explained and calculated live with JavaScript.">
 <meta property="og:url" content="https://wallerbotics.github.io/aritmeticaconjavascript/">
 <meta property="og:image" content="https://wallerbotics.github.io/aritmeticaconjavascript/img/og-image.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://wallerbotics.github.io/aritmeticaconjavascript/">
+<link rel="alternate" hreflang="es" href="https://wallerbotics.github.io/aritmeticaconjavascript/es/">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
-<link rel="stylesheet" href="css/styles.css?v=2026-12-09">
+<link rel="stylesheet" href="css/styles.css?v=2026-12-10">
 </head>
 <body>
 
 <nav>
   <div class="wrap">
-    <a class="brand" href="#top"><span class="js">JS</span>Aritmética</a>
-    <button class="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <a class="brand" href="#top"><span class="js">JS</span>Arithmetic</a>
+    <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
     <ul id="menu">
-      <li><a href="#sumatorio">Sumatorio</a></li>
-      <li><a href="#productorio">Productorio</a></li>
+      <li><a href="#sumatorio">Sums</a></li>
+      <li><a href="#productorio">Products</a></li>
       <li><a href="#fibonacci">Fibonacci</a></li>
-      <li><a class="sister" href="https://wallerbotics.github.io/algoritmosmatematicosconjs/">Algoritmos →</a></li>
+      <li><a class="sister" href="https://wallerbotics.github.io/algoritmosmatematicosconjs/">Algorithms →</a></li>
     </ul>
-    <button class="theme" id="theme" type="button" aria-label="Cambiar a modo claro"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg></button>
+    <a class="langsw" href="es/" hreflang="es" lang="es" aria-label="Leer en español">ES</a>
+    <button class="theme" id="theme" type="button" aria-label="Switch to light mode"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg></button>
   </div>
 </nav>
 
 <header class="hero" id="top">
   <div class="wrap">
-    <span class="tag"><b>{ }</b> Proyecto 2021 · renovado</span>
-    <h1>Aritmética con <em>JavaScript</em></h1>
-    <p>Tres ideas de la matemática que, traducidas a código, son solo bucles. Cada sección explica la notación y tiene una calculadora que responde mientras escribís.</p>
+    <span class="tag"><b>{ }</b> 2021 project · renewed</span>
+    <h1>Arithmetic with <em>JavaScript</em></h1>
+    <p>Three ideas from math that, translated into code, are just loops. Each section explains the notation and has a calculator that answers as you type.</p>
     <div class="toc">
-      <a href="#sumatorio"><span>Σ</span>Sumatorio</a>
-      <a href="#productorio"><span>Π</span>Productorio</a>
+      <a href="#sumatorio"><span>Σ</span>Sums</a>
+      <a href="#productorio"><span>Π</span>Products</a>
       <a href="#fibonacci"><span>φ</span>Fibonacci</a>
     </div>
   </div>
@@ -56,25 +60,25 @@
     <div class="wrap">
       <div class="card">
         <div>
-          <span class="num">01 · SUMATORIO</span>
-          <h2>La notación sigma</h2>
-          <p class="lead">El sumatorio representa la suma de muchos términos, incluso infinitos, con la letra griega sigma <b>Σ</b>. Se lee «sumatorio de <i>n</i> = 0 hasta <i>N</i> de 3<i>n</i>».</p>
+          <span class="num">01 · SUMMATION</span>
+          <h2>Sigma notation</h2>
+          <p class="lead">Summation writes the sum of many terms, even infinitely many, with the Greek letter sigma <b>Σ</b>. It reads "the sum of 3<i>n</i> from <i>n</i> = 0 to <i>N</i>".</p>
           <div class="formula" data-tex="\sum_{n=0}^{N} 3n \;=\; 0 + 3 + 6 + \dots + 3N \;=\; \frac{3N(N+1)}{2}">Σ 3n, n = 0…N</div>
-          <p>En código es un bucle <code>for</code> que acumula. La fórmula cerrada de la derecha da el mismo resultado sin recorrer los términos, y la calculadora usa las dos para comprobarse.</p>
-<pre><code><span class="k">let</span> suma = <span class="n">0</span>;
+          <p>In code it's a <code>for</code> loop that adds up. The closed form on the right gives the same result without going through the terms, and the calculator uses both to check itself.</p>
+<pre><code><span class="k">let</span> sum = <span class="n">0</span>;
 <span class="k">for</span> (<span class="k">let</span> n = <span class="n">0</span>; n &lt;= N; n++) {
-  suma += <span class="n">3</span> * n;
+  sum += <span class="n">3</span> * n;
 }</code></pre>
         </div>
         <div class="lab" aria-live="polite">
-          <h3>Calculadora</h3>
+          <h3>Calculator</h3>
           <div class="field">
-            <label for="sumN">Límite superior <i>N</i></label>
+            <label for="sumN">Upper limit <i>N</i></label>
             <input id="sumN" type="number" inputmode="numeric" min="0" max="1000000" value="4">
-            <span class="hint">Entre 0 y 1.000.000</span>
+            <span class="hint">Between 0 and 1,000,000</span>
           </div>
           <div class="out">
-            <div class="label">Resultado</div>
+            <div class="label">Result</div>
             <div class="big" id="sumOut">30</div>
             <div class="sub" id="sumCheck"></div>
           </div>
@@ -89,25 +93,25 @@
     <div class="wrap">
       <div class="card">
         <div>
-          <span class="num">02 · PRODUCTORIO</span>
-          <h2>El producto pi</h2>
-          <p class="lead">El productorio, o multiplicatorio, representa una multiplicación de una cantidad arbitraria de factores. Se escribe con la pi mayúscula <b>Π</b>.</p>
+          <span class="num">02 · PRODUCT</span>
+          <h2>Pi product notation</h2>
+          <p class="lead">Product notation writes the multiplication of any number of factors. It uses a capital pi <b>Π</b>.</p>
           <div class="formula" data-tex="\prod_{n=1}^{N} 2n \;=\; 2 \cdot 4 \cdot 6 \cdots 2N \;=\; 2^{N}\,N!">Π 2n, n = 1…N</div>
-          <p>Crece muy rápido: con <i>N</i> = 25 ya tiene 33 cifras. Un <code>Number</code> de JavaScript pierde precisión después de 2<sup>53</sup> y se vuelve <code>Infinity</code> cerca de <i>N</i> = 150, así que acá se calcula con <code>BigInt</code>, que no tiene límite de cifras.</p>
-<pre><code><span class="k">let</span> producto = <span class="n">1n</span>;
+          <p>It grows very fast: at <i>N</i> = 25 it already has 33 digits. A JavaScript <code>Number</code> loses precision past 2<sup>53</sup> and turns into <code>Infinity</code> around <i>N</i> = 150, so here it's calculated with <code>BigInt</code>, which has no digit limit.</p>
+<pre><code><span class="k">let</span> product = <span class="n">1n</span>;
 <span class="k">for</span> (<span class="k">let</span> n = <span class="n">1n</span>; n &lt;= N; n++) {
-  producto *= <span class="n">2n</span> * n;
+  product *= <span class="n">2n</span> * n;
 }</code></pre>
         </div>
         <div class="lab" aria-live="polite">
-          <h3>Calculadora</h3>
+          <h3>Calculator</h3>
           <div class="field">
-            <label for="prodN">Límite superior <i>N</i></label>
+            <label for="prodN">Upper limit <i>N</i></label>
             <input id="prodN" type="number" inputmode="numeric" min="0" max="2000" value="4">
-            <span class="hint">Entre 0 y 2.000</span>
+            <span class="hint">Between 0 and 2,000</span>
           </div>
           <div class="out">
-            <div class="label">Resultado</div>
+            <div class="label">Result</div>
             <div class="big" id="prodOut">384</div>
             <div class="sub" id="prodInfo"></div>
           </div>
@@ -122,13 +126,13 @@
     <div class="wrap">
       <div class="card">
         <div>
-          <span class="num">03 · SUCESIÓN DE FIBONACCI</span>
-          <h2>Cada término es la suma de los dos anteriores</h2>
-          <div class="portrait"><img src="img/Fibonacci.jpg" alt="Grabado de Leonardo de Pisa, Fibonacci" width="160" height="160" loading="lazy"><span><b>Leonardo de Pisa</b><small>Matemático italiano del siglo XIII</small></span></div>
-          <p class="lead">La sucesión empieza con 0 y 1, y a partir de ahí cada número es la suma de los dos anteriores.</p>
+          <span class="num">03 · FIBONACCI SEQUENCE</span>
+          <h2>Each term is the sum of the two before it</h2>
+          <div class="portrait"><img src="img/Fibonacci.jpg" alt="Engraving of Leonardo of Pisa, Fibonacci" width="160" height="160" loading="lazy"><span><b>Leonardo of Pisa</b><small>Italian mathematician, 13th century</small></span></div>
+          <p class="lead">The sequence starts with 0 and 1, and from there each number is the sum of the two before it.</p>
           <div class="formula" data-tex="F_0 = 0,\quad F_1 = 1,\quad F_n = F_{n-1} + F_{n-2}">F(n) = F(n−1) + F(n−2)</div>
-          <p>Aparece en las ramas de los árboles, los pétalos de las flores, las piñas, los girasoles, el romanesco, el caparazón de algunos moluscos y la espiral de las galaxias. El cociente entre dos términos seguidos se acerca al número áureo <b>φ ≈ 1,618</b>.</p>
-          <p>La versión recursiva de 2021 recalculaba los mismos valores una y otra vez: con <i>n</i> = 40 hacía cientos de millones de llamadas y el navegador se trababa. Esta versión recorre la sucesión una sola vez.</p>
+          <p>It shows up in tree branches, flower petals, pine cones, sunflowers, romanesco, some seashells and the spiral of galaxies. The ratio between two consecutive terms approaches the golden ratio <b>φ ≈ 1.618</b>.</p>
+          <p>The 2021 recursive version recalculated the same values over and over: at <i>n</i> = 40 it made hundreds of millions of calls and the browser froze. This version walks the sequence only once.</p>
 <pre><code><span class="k">function</span> <span class="f">fib</span>(n) {
   <span class="k">let</span> [a, b] = [<span class="n">0n</span>, <span class="n">1n</span>];
   <span class="k">for</span> (<span class="k">let</span> i = <span class="n">0</span>; i &lt; n; i++) [a, b] = [b, a + b];
@@ -136,12 +140,12 @@
 }</code></pre>
         </div>
         <div class="lab" aria-live="polite">
-          <h3>Calculadora</h3>
+          <h3>Calculator</h3>
           <div class="field">
-            <label for="fibN">Posición <i>n</i></label>
+            <label for="fibN">Position <i>n</i></label>
             <input id="fibN" type="range" min="0" max="60" value="10" aria-describedby="fibHint">
-            <div class="row"><input id="fibNum" type="number" inputmode="numeric" min="0" max="5000" value="10" aria-label="Posición exacta"></div>
-            <span class="hint" id="fibHint">La barra llega a 60; en el número podés escribir hasta 5.000.</span>
+            <div class="row"><input id="fibNum" type="number" inputmode="numeric" min="0" max="5000" value="10" aria-label="Exact position"></div>
+            <span class="hint" id="fibHint">The slider goes up to 60; in the number field you can type up to 5,000.</span>
           </div>
           <div class="out">
             <div class="label">F(<span id="fibPos">10</span>)</div>
@@ -149,7 +153,7 @@
             <div class="sub" id="fibRatio"></div>
           </div>
           <div class="chips" id="fibSeq"></div>
-          <svg id="spiral" viewBox="0 0 100 62" role="img" aria-label="Espiral de Fibonacci dibujada con cuadrados" style="width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:14px"></svg>
+          <svg id="spiral" viewBox="0 0 100 62" role="img" aria-label="Fibonacci spiral drawn with squares" style="width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:14px"></svg>
           <div class="err" id="fibErr"></div>
         </div>
       </div>
@@ -159,19 +163,19 @@
 
 <footer>
   <div class="wrap">
-    <span>Aritmética con JavaScript · 2021, renovado en 2026 · <a href="https://github.com/wallerbotics/aritmeticaconjavascript">código en GitHub</a></span>
-    <a href="https://wallerbotics.github.io/algoritmosmatematicosconjs/">Siguiente proyecto: Algoritmos matemáticos →</a>
+    <span>Arithmetic with JavaScript · 2021, renewed in 2026 · <a href="https://github.com/wallerbotics/aritmeticaconjavascript">code on GitHub</a></span>
+    <a href="https://wallerbotics.github.io/algoritmosmatematicosconjs/">Next project: Math algorithms →</a>
   </div>
 </footer>
 
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
-<script defer src="js/calculos.js?v=2026-12-08"></script>
+<script defer src="js/calculos.js?v=2026-12-10"></script>
 <script>
 (function () {
   var b = document.getElementById('theme'), root = document.documentElement, meta = document.querySelector('meta[name=theme-color]');
   function paint() {
     var dark = root.dataset.theme === 'dark';
-    b.setAttribute('aria-label', dark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
+    b.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
     meta.setAttribute('content', dark ? '#0e1218' : '#f6f5f0');
   }
   b.addEventListener('click', function () {

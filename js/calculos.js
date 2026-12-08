@@ -1,16 +1,34 @@
 'use strict';
 
 const $ = (id) => document.getElementById(id);
-const fmt = (big) => big.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const ES = document.documentElement.lang.startsWith('es');
+const SEP = ES ? '.' : ',';
+const fmt = (big) => big.toString().replace(/\B(?=(\d{3})+(?!\d))/g, SEP);
+const one = (x) => String(x) === '1';
+const T = ES ? {
+  int: 'Ingresá un número entero.', range: (a, b) => `Usá un valor entre ${a} y ${b}.`,
+  sumOk: '✓ Coincide con la fórmula cerrada 3N(N+1)/2', sumBad: '✗ No coincide con la fórmula cerrada',
+  digits: (n) => `${n} cifra${one(n) ? '' : 's'}`, withNumber: ' · con Number daría ',
+  same: 'lo mismo', approx: 'un valor aproximado', emptyProd: ' · producto vacío = 1', empty: '(vacío)',
+  bigDigits: (n) => `${n} cifras`, firstTwo: 'Los dos primeros términos son 0 y 1.',
+  menuOpen: 'Abrir menú', menuClose: 'Cerrar menú',
+} : {
+  int: 'Enter a whole number.', range: (a, b) => `Use a value between ${a} and ${b}.`,
+  sumOk: '✓ Matches the closed form 3N(N+1)/2', sumBad: '✗ Doesn\'t match the closed form',
+  digits: (n) => `${n} digit${one(n) ? '' : 's'}`, withNumber: ' · a Number would give ',
+  same: 'the same', approx: 'an approximate value', emptyProd: ' · empty product = 1', empty: '(empty)',
+  bigDigits: (n) => `${n} digits`, firstTwo: 'The first two terms are 0 and 1.',
+  menuOpen: 'Open menu', menuClose: 'Close menu',
+};
 
 /* Lee un entero dentro de un rango. Devuelve null y muestra el error si no es válido. */
 function leerEntero(input, errEl, min, max) {
   const txt = input.value.trim();
   const n = Number(txt);
   if (txt === '' || !Number.isInteger(n)) {
-    errEl.textContent = 'Ingresá un número entero.';
+    errEl.textContent = T.int;
   } else if (n < min || n > max) {
-    errEl.textContent = `Usá un valor entre ${fmt(min)} y ${fmt(max)}.`;
+    errEl.textContent = T.range(fmt(min), fmt(max));
   } else {
     errEl.textContent = '';
     input.removeAttribute('aria-invalid');
@@ -38,8 +56,8 @@ function sumatorio() {
   const cerrada = (3n * BigInt(N) * (BigInt(N) + 1n)) / 2n;
   $('sumOut').textContent = fmt(suma);
   $('sumCheck').textContent = suma === cerrada
-    ? `✓ Coincide con la fórmula cerrada 3N(N+1)/2`
-    : '✗ No coincide con la fórmula cerrada';
+    ? T.sumOk
+    : T.sumBad;
   const terms = [];
   for (let n = 0; n <= Math.min(N, 7); n++) terms.push(String(3 * n));
   if (N > 7) terms.push('…', fmt(3n * BigInt(N)));
@@ -54,12 +72,12 @@ function productorio() {
   for (let n = 1n; n <= BigInt(N); n++) prod *= 2n * n;
   const digits = prod.toString().length;
   $('prodOut').textContent = digits > 60 ? `${prod.toString().slice(0, 24)}…` : fmt(prod);
-  $('prodInfo').textContent = `${fmt(digits)} cifra${digits === 1 ? '' : 's'}` +
-    (N > 0 ? ` · con Number daría ${Number.isFinite(Number(prod)) ? (Number.isSafeInteger(Number(prod)) ? 'lo mismo' : 'un valor aproximado') : 'Infinity'}` : ' · producto vacío = 1');
+  $('prodInfo').textContent = T.digits(fmt(digits)) +
+    (N > 0 ? T.withNumber + (Number.isFinite(Number(prod)) ? (Number.isSafeInteger(Number(prod)) ? T.same : T.approx) : 'Infinity') : T.emptyProd);
   const terms = [];
   for (let n = 1; n <= Math.min(N, 6); n++) terms.push(String(2 * n));
   if (N > 6) terms.push('…', String(2 * N));
-  chips($('prodTerms'), N === 0 ? ['(vacío)'] : terms, true);
+  chips($('prodTerms'), N === 0 ? [T.empty] : terms, true);
 }
 
 /* ---------- Fibonacci ---------- */
@@ -96,7 +114,7 @@ function espiral(seq) {
   let path = '';
   sq.forEach(({ x, y, s, d }, i) => {
     const r = document.createElementNS(NS, 'rect');
-    Object.entries({ x, y, width: s, height: s, fill: i === sq.length - 1 ? '#fff7b8' : '#e7f0fa', stroke: '#064a86', 'stroke-width': sw })
+    Object.entries({ x, y, width: s, height: s, class: i === sq.length - 1 ? 'sq last' : 'sq', 'stroke-width': sw })
       .forEach(([k, v]) => r.setAttribute(k, v));
     svg.append(r);
     // Arco de un cuarto de circunferencia dentro de cada cuadrado.
@@ -111,7 +129,7 @@ function espiral(seq) {
   const p = document.createElementNS(NS, 'path');
   p.setAttribute('d', path);
   p.setAttribute('fill', 'none');
-  p.setAttribute('stroke', '#c9b300');
+  p.setAttribute('class', 'spiral-line');
   p.setAttribute('stroke-width', sw * 2.2);
   p.setAttribute('stroke-linecap', 'round');
   svg.append(p);
@@ -127,12 +145,12 @@ function fibonacci(source) {
   const f = seq[n];
   $('fibPos').textContent = n;
   const s = f.toString();
-  $('fibOut').textContent = s.length > 60 ? `${s.slice(0, 24)}… (${fmt(s.length)} cifras)` : fmt(f);
+  $('fibOut').textContent = s.length > 60 ? `${s.slice(0, 24)}… (${T.bigDigits(fmt(s.length))})` : fmt(f);
   if (n >= 2 && seq[n - 1] > 0n) {
     const ratio = n > 70 ? (1 + Math.sqrt(5)) / 2 : Number(f) / Number(seq[n - 1]);
     $('fibRatio').textContent = `F(${n}) / F(${n - 1}) ≈ ${ratio.toFixed(9)} · φ = 1.618033989`;
   } else {
-    $('fibRatio').textContent = 'Los dos primeros términos son 0 y 1.';
+    $('fibRatio').textContent = T.firstTwo;
   }
   const shown = seq.slice(Math.max(0, n - 11)).map((x) => fmt(x).length > 14 ? fmt(x).slice(0, 12) + '…' : fmt(x));
   chips($('fibSeq'), (n > 11 ? ['…'] : []).concat(shown), true);
@@ -158,7 +176,7 @@ window.katex ? renderTeX() : window.addEventListener('load', renderTeX);
 /* ---------- Menú ---------- */
 (() => {
   const nav = document.querySelector('nav'), b = nav.querySelector('.burger');
-  const set = (o) => { nav.classList.toggle('open', o); b.setAttribute('aria-expanded', o); b.setAttribute('aria-label', o ? 'Cerrar menú' : 'Abrir menú'); };
+  const set = (o) => { nav.classList.toggle('open', o); b.setAttribute('aria-expanded', o); b.setAttribute('aria-label', o ? T.menuClose : T.menuOpen); };
   b.addEventListener('click', () => set(!nav.classList.contains('open')));
   nav.querySelectorAll('#menu a').forEach((a) => a.addEventListener('click', () => set(false)));
   document.addEventListener('keydown', (e) => e.key === 'Escape' && set(false));
